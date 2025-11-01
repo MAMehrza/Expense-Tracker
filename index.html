@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Expense Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <h1 class="title">Expense Tracker</h1>
+      <nav class="actions">
+        <select id="currency-select" class="btn" title="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+          <option value="RUB">RUB (₽)</option>
+        </select>
+        <button id="dark-toggle" class="btn">🌙 Dark</button>
+        <a class="btn btn-link" href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card">
+      <h2>Add Transaction</h2>
+      <form id="transaction-form">
+        <div class="form-row">
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="e.g. Lunch" required>
+        </div>
+        <div class="form-row small">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="form-row small">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div class="form-row small">
+          <label for="category">Category</label>
+          <select id="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row form-actions">
+          <button id="add-btn" class="btn primary">Add</button>
+          <button id="clear-btn" type="button" class="btn danger">Clear All</button>
+          <button id="download-btn" type="button" class="btn">Download CSV</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <h2>Transactions</h2>
+      <div class="table-wrap">
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th class="amount-col">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transactions-list">
+            <!-- Transactions injected here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="card summary-card">
+      <h2>Summary</h2>
+      <div class="totals">
+        <div class="total-row">
+          <span>Total</span>
+          <span id="total-amount">$0.00</span>
+        </div>
+        <div class="category-totals" id="category-totals">
+          <!-- Category totals injected here -->
+        </div>
+      </div>
+
+      <h3>By Category</h3>
+      <canvas id="chart" width="300" height="180"></canvas>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Built with ♥ — Offline, no backend. Data stored in your browser.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
